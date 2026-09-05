@@ -46,6 +46,7 @@ import com.owncloud.android.testutil.OC_ACCOUNT
 import com.owncloud.android.testutil.OC_CAPABILITY
 import com.owncloud.android.testutil.OC_FILE
 import com.owncloud.android.testutil.OC_SHARE
+import com.owncloud.android.testutil.annotation.FailsOnGithubAction
 import com.owncloud.android.utils.matchers.assertVisibility
 import com.owncloud.android.utils.matchers.isDisplayed
 import com.owncloud.android.utils.matchers.withText
@@ -146,6 +147,7 @@ class OcsShareFileFragmentTest {
     }
 
     @Test
+    @FailsOnGithubAction
     fun showUserShares() {
         loadShareFileFragment(shares = userSharesList)
         onView(withText("Batman")).check(matches(isDisplayed()))

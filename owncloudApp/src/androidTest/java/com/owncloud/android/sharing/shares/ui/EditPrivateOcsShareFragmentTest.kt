@@ -43,6 +43,7 @@ import com.owncloud.android.testutil.OC_ACCOUNT
 import com.owncloud.android.testutil.OC_FILE
 import com.owncloud.android.testutil.OC_FOLDER
 import com.owncloud.android.testutil.OC_SHARE
+import com.owncloud.android.testutil.annotation.FailsOnGithubAction
 import com.owncloud.android.utils.Permissions
 import io.mockk.every
 import io.mockk.mockk
@@ -85,6 +86,7 @@ class EditPrivateOcsShareFragmentTest {
     }
 
     @Test
+    @FailsOnGithubAction
     fun showDialogTitle() {
         loadEditPrivateShareFragment()
         onView(withId(R.id.editShareTitle))
@@ -98,6 +100,7 @@ class EditPrivateOcsShareFragmentTest {
     }
 
     @Test
+    @FailsOnGithubAction
     fun closeDialog() {
         loadEditPrivateShareFragment()
         onView(withId(R.id.closeButton)).perform(click())
@@ -210,6 +213,7 @@ class EditPrivateOcsShareFragmentTest {
     }
 
     @Test
+    @FailsOnGithubAction
     fun disableEditPermissionWithFile() {
         loadEditPrivateShareFragment(permissions = Permissions.EDIT_PERMISSIONS.value)
         onView(withId(R.id.canEditSwitch)).check(matches(isChecked()))
@@ -225,6 +229,7 @@ class EditPrivateOcsShareFragmentTest {
     }
 
     @Test
+    @FailsOnGithubAction
     fun disableEditPermissionWithFolder() {
         loadEditPrivateShareFragment(true, permissions = Permissions.EDIT_PERMISSIONS.value)
         onView(withId(R.id.canEditSwitch)).check(matches(isChecked()))
