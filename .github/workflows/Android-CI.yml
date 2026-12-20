@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-24.04 ]
+        os: [ ubuntu-26.04 ]
         java_version: [ 17 ]
     steps:
       - uses: actions/checkout@v7.0.0
@@ -24,6 +24,16 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: ${{ matrix.java_version }}
+      - name: kvm support
+        run: |
+          egrep -c '(vmx|svm)' /proc/cpuinfo
+          id
+          sudo adduser $USER kvm
+          sudo chown -R $USER /dev/kvm
+          id
+      - name: prepare
+        run: |
+          sudo apt-get update && sudo apt-get install -y exiftool imagemagick xdg-utils libimage-exiftool-perl zsh jq xorg
       - name: Install Android SDK
         uses: hannesa2/action-android/install-sdk@0.1.16.9
       - name: Build with Gradle
@@ -52,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest ]
+        os: [ ubuntu-26.04 ]
         java_version: [ 17 ]
     steps:
       - name: Checkout
