@@ -22,7 +22,7 @@ package com.owncloud.android.presentation.viewmodels.security
 
 import android.os.SystemClock
 import com.owncloud.android.R
-import com.owncloud.android.data.preferences.datasources.SharedPreferencesProvider
+import com.owncloud.android.data.providers.SharedPreferencesProvider
 import com.owncloud.android.presentation.security.PREFERENCE_LAST_UNLOCK_ATTEMPT_TIMESTAMP
 import com.owncloud.android.presentation.security.PREFERENCE_LAST_UNLOCK_TIMESTAMP
 import com.owncloud.android.presentation.security.passcode.PassCodeViewModel
@@ -69,8 +69,9 @@ class PassCodeViewModelTest : ViewModelTest() {
     ) {
         every { contextProvider.getInt(R.integer.passcode_digits) } returns passcodeDigits   //getNumberOfPassCodeDigits()
         every { preferencesProvider.getString(PREFERENCE_PASSCODE, any()) } returns passcode  //getPassCode()
-        for (i in 0..4)
+        for (i in 0..4) {
             every { preferencesProvider.getString(PREFERENCE_PASSCODE_D + i, null) } returns passcodeD  //loadPinFromOldFormatIfPossible()
+        }
         every { preferencesProvider.getInt(PREFERENCE_LOCK_ATTEMPTS, any()) } returns lockAttempts    //getNumberOfAttempts()
         every { preferencesProvider.getLong(PREFERENCE_LAST_UNLOCK_ATTEMPT_TIMESTAMP, any()) } returns lastUnlockAttempt   //getTimeToUnlockLeft()
     }
@@ -88,7 +89,7 @@ class PassCodeViewModelTest : ViewModelTest() {
 
     @Test
     fun `on number clicked - 4 numbers`() {
-        launchTest(passcodeDigits = 0, passcode = null)
+        launchTest()
 
         passCodeViewModel = PassCodeViewModel(preferencesProvider, contextProvider, PasscodeAction.CHECK)
 
@@ -142,7 +143,7 @@ class PassCodeViewModelTest : ViewModelTest() {
         passCodeViewModel.onNumberClicked(1)
         passCodeViewModel.onNumberClicked(1)
 
-        assertEquals(Status(PasscodeAction.CHECK, PasscodeType.OK), passCodeViewModel.status.value)
+        assertEquals(Status(PasscodeAction.CHECK, PasscodeType.OK), passCodeViewModel.status.value?.peekContent())
 
         verify(exactly = 1) {
             preferencesProvider.putInt(PREFERENCE_LOCK_ATTEMPTS, 0)
@@ -160,7 +161,7 @@ class PassCodeViewModelTest : ViewModelTest() {
         passCodeViewModel.onNumberClicked(1)
         passCodeViewModel.onNumberClicked(1)
 
-        assertEquals(Status(PasscodeAction.CHECK, PasscodeType.ERROR), passCodeViewModel.status.value)
+        assertEquals(Status(PasscodeAction.CHECK, PasscodeType.ERROR), passCodeViewModel.status.value?.peekContent())
 
         verify(exactly = 1) {
             preferencesProvider.putInt(PREFERENCE_LOCK_ATTEMPTS, any())
@@ -179,7 +180,7 @@ class PassCodeViewModelTest : ViewModelTest() {
         passCodeViewModel.onNumberClicked(1)
         passCodeViewModel.onNumberClicked(1)
 
-        assertEquals(Status(PasscodeAction.REMOVE, PasscodeType.OK), passCodeViewModel.status.value)
+        assertEquals(Status(PasscodeAction.REMOVE, PasscodeType.OK), passCodeViewModel.status.value?.peekContent())
 
         verify(exactly = 1) {
             preferencesProvider.removePreference(PREFERENCE_PASSCODE)
@@ -198,7 +199,7 @@ class PassCodeViewModelTest : ViewModelTest() {
         passCodeViewModel.onNumberClicked(1)
         passCodeViewModel.onNumberClicked(1)
 
-        assertEquals(Status(PasscodeAction.REMOVE, PasscodeType.ERROR), passCodeViewModel.status.value)
+        assertEquals(Status(PasscodeAction.REMOVE, PasscodeType.ERROR), passCodeViewModel.status.value?.peekContent())
     }
 
     @Test
@@ -211,7 +212,7 @@ class PassCodeViewModelTest : ViewModelTest() {
         passCodeViewModel.onNumberClicked(1)
         passCodeViewModel.onNumberClicked(1)
 
-        assertEquals(Status(PasscodeAction.CREATE, PasscodeType.NO_CONFIRM), passCodeViewModel.status.value)
+        assertEquals(Status(PasscodeAction.CREATE, PasscodeType.NO_CONFIRM), passCodeViewModel.status.value?.peekContent())
     }
 
     @Test
@@ -230,7 +231,7 @@ class PassCodeViewModelTest : ViewModelTest() {
         passCodeViewModel.onNumberClicked(1)
         passCodeViewModel.onNumberClicked(1)
 
-        assertEquals(Status(PasscodeAction.CREATE, PasscodeType.CONFIRM), passCodeViewModel.status.value)
+        assertEquals(Status(PasscodeAction.CREATE, PasscodeType.CONFIRM), passCodeViewModel.status.value?.peekContent())
 
         verify(exactly = 1) {
             preferencesProvider.putString(PREFERENCE_PASSCODE, any())
@@ -254,7 +255,7 @@ class PassCodeViewModelTest : ViewModelTest() {
         passCodeViewModel.onNumberClicked(1)
         passCodeViewModel.onNumberClicked(1)
 
-        assertEquals(Status(PasscodeAction.CREATE, PasscodeType.ERROR), passCodeViewModel.status.value)
+        assertEquals(Status(PasscodeAction.CREATE, PasscodeType.ERROR), passCodeViewModel.status.value?.peekContent())
     }
 
     @Test

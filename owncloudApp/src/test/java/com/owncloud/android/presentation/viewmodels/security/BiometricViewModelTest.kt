@@ -21,7 +21,7 @@
 package com.owncloud.android.presentation.viewmodels.security
 
 import com.owncloud.android.R
-import com.owncloud.android.data.preferences.datasources.SharedPreferencesProvider
+import com.owncloud.android.data.providers.SharedPreferencesProvider
 import com.owncloud.android.presentation.security.biometric.BiometricViewModel
 import com.owncloud.android.presentation.security.PREFERENCE_LAST_UNLOCK_TIMESTAMP
 import com.owncloud.android.presentation.security.passcode.PassCodeActivity
@@ -98,16 +98,6 @@ class BiometricViewModelTest : ViewModelTest() {
         verify(exactly = 1) {
             preferencesProvider.getString(PassCodeActivity.PREFERENCE_PASSCODE, any())
             contextProvider.getInt(R.integer.passcode_digits)
-        }
-    }
-
-    @Test
-    fun `remove passcode - ok`() {
-        biometricViewModel.removePassCode()
-
-        verify(exactly = 1) {
-            preferencesProvider.removePreference(PassCodeActivity.PREFERENCE_PASSCODE)
-            preferencesProvider.putBoolean(PassCodeActivity.PREFERENCE_SET_PASSCODE, false)
         }
     }
 }

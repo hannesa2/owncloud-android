@@ -28,14 +28,13 @@ data class Event<out T>(private val content: T) {
     /**
      * Returns the content and prevents its use again.
      */
-    fun getContentIfNotHandled(): T? {
-        return if (hasBeenHandled) {
+    fun getContentIfNotHandled(): T? =
+        if (hasBeenHandled) {
             null
         } else {
             hasBeenHandled = true
             content
         }
-    }
 
     /**
      * Returns the content, even if it's already been handled.
@@ -49,8 +48,8 @@ data class Event<out T>(private val content: T) {
      * [onEventUnhandledContent] is *only* called if the [Event]'s contents has not been handled.
      */
     class EventObserver<T>(private val onEventUnhandledContent: (T) -> Unit) : Observer<Event<T>> {
-        override fun onChanged(event: Event<T>?) {
-            event?.getContentIfNotHandled()?.let { value ->
+        override fun onChanged(event: Event<T>) {
+            event.getContentIfNotHandled()?.let { value ->
                 onEventUnhandledContent(value)
             }
         }
